@@ -12,6 +12,8 @@ import { defineConfig } from 'vite'
 import { fileURLToPath, URL } from 'node:url'
 import { resolve, dirname } from 'node:path'
 
+const annotatePdfFolder = 'annotate-pdf-' + new Date().getTime();
+
 // https://vitejs.dev/config/
 export default defineConfig({
   // edu: use a relative path
@@ -28,7 +30,7 @@ export default defineConfig({
     ViteFonts({
     }),
     viteStaticCopy({targets: [
-      {dest: 'annotate-pdf', src: path.resolve(__dirname, 'node_modules/annotate-pdf') + '/*'},
+      {dest: annotatePdfFolder, src: path.resolve(__dirname, 'node_modules/annotate-pdf') + '/*'},
     ]}),
     VueI18nPlugin({
       /* options */
@@ -37,7 +39,10 @@ export default defineConfig({
       include: resolve(dirname(fileURLToPath(import.meta.url)), './src/locales/**'),
     }),
   ],
-  define: { 'process.env': {} },
+  define: {
+    'process.env': {},
+    __ANNOTATE_PDF_VIEWER__: JSON.stringify('./' + annotatePdfFolder + '/pdfjs-dist/web/viewer.html'),
+  },
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url))

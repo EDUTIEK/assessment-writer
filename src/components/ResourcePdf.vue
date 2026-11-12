@@ -21,7 +21,7 @@ const ResourceNode = ref();
 let pdfjs;
 
 onMounted(() => {
-  pdfjs = createPDFJsApi(ResourceNode.value, './annotate-pdf/pdfjs-dist/web/viewer.html', resource.url, {headers: stores.api().getRequestConfig().headers});
+  pdfjs = createPDFJsApi(ResourceNode.value, __ANNOTATE_PDF_VIEWER__, resource.url, {headers: stores.api().getRequestConfig().headers});
   const iframe = ResourceNode.value.querySelector('iframe');
   if (iframe) {
     iframe.title = resource.title;
