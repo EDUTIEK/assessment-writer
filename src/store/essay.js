@@ -19,7 +19,7 @@ const checkInterval = 200;      // time (ms) to wait for a new update check (e.g
 const forceInterval = 60000;    // max time to wait for a new update check if update check is locked
 const saveInterval = 1000;      // maximum time (ms) to wait for saving a writing step if content is changed
 const saveDistance = 10;        // maximum levenshtein distance to wait for or saving a writing step if content is changed
-const maxDistance = 1000;       // maximum cumulated levenshtein distance of patches before a new full save is done
+const maxDistance = 100;        // maximum cumulated levenshtein distance of patches before a new full save is done
 
 const startState = {
 
@@ -254,7 +254,7 @@ export const useEssayStore = defineStore('essay', {
             essay.hash = currentHash;
             essay.last_change = apiStore.getServerTime(currentTime);
             essay.last_check = currentTime;
-            essay.sum_of_distances = step.is_delta ? step.distance : 0
+            essay.sum_of_distances = step.is_delta ? essay.sum_of_distances + step.distance : 0
 
             this.essays[key] = essay;
             this.editEssays[key].setData(essay.getData());
