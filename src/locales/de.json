@@ -21,6 +21,7 @@
     "annotationDelete": "Anmerkung {0} löschen",
     "annotationForMark": "Anmerkung zur Markierung {0}",
     "annotationsNoContentSelected": "Das angezeigte Hilfsmittel kann nicht mit Anmerkungen versehen werden.",
+    "apiAlreadyRunning": "Die Schreiboberfläche ist bereits in einem anderen Browserfenster oder Tab geöffnet. Bitte schließen Sie dieses Fenster.",
     "apiMissingParams": "Es fehlen Informationen zum Laden der Aufgabe. Bitte rufen Sie die Schreiboberfläche aus der Startseite neu auf.",
     "apiLoadingDataFailed": "Die Aufgabe konnte nicht geladen werden. Bitte rufen Sie die Schreiboberfläche aus der Startseite neu auf.",
     "appBarInterrupt": "Unterbrechen",

@@ -12,6 +12,7 @@ import axios from 'axios'
 import Cookies from 'js-cookie';
 import i18n from "@/plugins/i18n";
 import md5 from 'md5';
+import { acquireInstanceLock } from '@/lib/InstanceLock';
 
 const { t } = i18n.global;
 
@@ -25,6 +26,13 @@ const syncInterval = 1000;
  * Maximum time (ms) to get an update from the backend, even if no changes exist
  */
 const updateInterval = 5000;
+
+function handleBeforeUnload(event) {
+  if (stores.changes().hasStoredChanges) {
+    event.preventDefault();
+    event.returnValue = '';
+  }
+}
 
 export const useApiStore = defineStore('api', {
 
@@ -188,6 +196,16 @@ export const useApiStore = defineStore('api', {
         stores.layout().initFailure = t('apiMissingParams');
         return;
       }
+
+      // prevent the opening in a second window
+      const hasLock = await acquireInstanceLock();
+      if (!hasLock) {
+        stores.layout().initFailure = t('apiAlreadyRunning');
+        return;
+      }
+
+      // Warn when window is closed with open changes
+      window.addEventListener('beforeunload', handleBeforeUnload);
 
       // remove the cookies
       // needed to distinct the call from the backend from a later reload
